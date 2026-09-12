@@ -558,6 +558,35 @@
 		.timeline-item h3 {
 			margin: 6px 0 4px;
 			font-size: 1.02rem;
+			cursor: pointer;
+			transition: color 0.25s ease, transform 0.25s ease;
+			outline: none;
+		}
+
+		.timeline-item h3:hover,
+		.timeline-item h3:focus,
+		.timeline-item.is-open h3 {
+			color: #fff;
+			transform: translateX(2px);
+		}
+
+		.timeline-item h3 + p,
+		.timeline-item h3 + p + ul {
+			max-height: 0;
+			opacity: 0;
+			overflow: hidden;
+			transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
+			margin: 0;
+		}
+
+		.timeline-item:hover h3 + p,
+		.timeline-item:hover h3 + p + ul,
+		.timeline-item:focus-within h3 + p,
+		.timeline-item:focus-within h3 + p + ul,
+		.timeline-item.is-open h3 + p,
+		.timeline-item.is-open h3 + p + ul {
+			max-height: 420px;
+			opacity: 1;
 		}
 
 		.timeline-item p {
@@ -1699,7 +1728,7 @@
 							<ul class="info-list">
 								<li><strong>Major:</strong> Informatics & Data Science</li>
 								<li><strong>Minor:</strong> Business Administration</li>
-								<li><strong>Profile:</strong> Data Science, Software & Data Engineering, Project Management, and AI/ML</li>
+								<li><strong>Profile:</strong> Data Science, Software & Data Engineering, Technical Program/Project Management, and AI/ML</li>
 								<li><strong>Certifications:</strong> Generative AI Fundamentals (Databricks), Databricks Fundamentals Accreditation</li>
 								<li><strong>Languages:</strong> English, Hindi, Spanish</li>
 								<li><strong>BI Tools:</strong> MS Office, Jira, Confluence, SharePoint, Adobe Studio, Azure, SAP, Figma</li>
@@ -1712,8 +1741,8 @@
 						<div class="stats">
 							<div class="stat"><strong>500+</strong>Cups of Coffee</div>
 							<div class="stat"><strong>8+</strong>Projects</div>
-							<div class="stat"><strong>7+</strong>Internships</div>
-							<div class="stat"><strong>14+</strong>Technical Courses</div>
+							<div class="stat"><strong>6+</strong>Internships</div>
+							<div class="stat"><strong>16+</strong>Technical Courses</div>
 						</div>
 					</div>
 				</div>
@@ -1728,6 +1757,16 @@
 					<div class="panel reveal">
 						<div class="timeline">
 							<article class="timeline-item">
+								<div class="date">Jun 2026 - Sep 2026</div>
+								<h3>Technical Program Manager Intern, Google</h3>
+								<p>Google is a global technology company focused on search, cloud, AI, and consumer products.</p>
+								<ul>
+									<li>Developed an automated project launch platform using Python, Multi-threading, and REST/RPC APIs to provision cloud storage, Issue Tracker, and permissions in parallel, cutting setup time from 3 days to under 1 minute.</li>
+									<li>Reduced model onboarding from 2 weeks to 1 day for DeepMind’s Recitation Service, a safety system preventing AI training data leakage, by managing cross-functional execution, driving Issue Tracker roadmaps, and standardizing model intake.</li>
+									<li>Programmed an intelligent program reporting system using Python and Antigravity subagents that transform docs, OKR’s, bugs, tickets, and meeting notes into live dashboards and metrics, saving 10+ hours/week in manual executive reporting.</li>
+								</ul>
+							</article>
+							<article class="timeline-item">
 								<div class="date">Mar 2026 - Jun 2026</div>
 								<h3>Software Engineering Intern, Truveta</h3>
 								<p>Truveta is a healthcare data platform focused on secure data exchange and analytics across partner organizations.</p>
@@ -1736,6 +1775,14 @@
 										<li>Created a cross-platform CLI and API client generator that reduced manual upload work by ~60% and enabled reproducible CI/CD builds and semantic versioning.</li>
 								</ul>
 							</article>
+								<article class="timeline-item">
+									<div class="date">Jan 2025 - Apr 2025</div>
+									<h3>SAP & Project Management Intern, Costco Wholesale</h3>
+									<p>Issaquah, WA</p>
+									<ul>
+										<li>Managed SAP user authorizations for 5,000+ employees while developing a Java/Excel VBA password automation tool with scheduled resets, reducing password-related support tickets by 15% and strengthening enterprise security compliance.</li>
+									</ul>
+								</article>
 								<article class="timeline-item">
 									<div class="date">Aug 2025 - May 2026</div>
 									<h3>Campus Partner, Perplexity AI</h3>
@@ -2084,6 +2131,24 @@
 			}
 
 			stepTyping();
+		})();
+
+		(function () {
+			document.querySelectorAll(".timeline-item h3").forEach((heading) => {
+				heading.tabIndex = 0;
+				heading.setAttribute("aria-expanded", "false");
+				heading.addEventListener("click", () => {
+					const item = heading.closest(".timeline-item");
+					const isOpen = item.classList.toggle("is-open");
+					heading.setAttribute("aria-expanded", String(isOpen));
+				});
+				heading.addEventListener("keydown", (event) => {
+					if (event.key === "Enter" || event.key === " ") {
+						event.preventDefault();
+						heading.click();
+					}
+				});
+			});
 		})();
 
 		(function () {
